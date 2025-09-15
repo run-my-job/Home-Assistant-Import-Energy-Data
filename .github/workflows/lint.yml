@@ -1,16 +1,6 @@
 name: Super-Linter
 
-on:
-  # keep linting your main branch on every push
-  push:
-    branches:
-      - main
-
-  # run on PRs against main when contributors push commits
-  pull_request:
-    branches:
-      - main
-
+on: push
 permissions:
   # ensure the checkout step can fetch from forks
   contents: read
@@ -18,7 +8,7 @@ permissions:
 jobs:
   super-lint:
     name: Lint code base
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       # 1. we always want the PR’s HEAD commit, even in pull_request_target
@@ -27,8 +17,8 @@ jobs:
         with:
           # this will pull exactly the commit that triggered the PR event
           repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref:        ${{ github.event.pull_request.head.ref }}
-          token:      ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
       # 2. run the linter exactly as before
